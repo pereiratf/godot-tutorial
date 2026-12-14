@@ -1,6 +1,6 @@
 # Plano de migração — Curso v2 (Godot 4.8 · KayKit · aulas em ciclos)
 
-> Status: **aprovado em 14/12/2026** · fase F0 (spikes) concluída no mesmo dia, ver 6.1.1 · criado em 14/12/2026 · **sem data fixa**: o curso é montado e testado primeiro, depois submetido à universidade para aprovação e encaixe no calendário
+> Status: **aprovado em 14/12/2026** · fase F0 (spikes) concluída no mesmo dia, ver 6.1.1 · **F1 concluída** (projeto base v2 na branch `v2` do starter, CSS/JS compartilhados na branch `v2` daqui; A4 e A7 terminam na F2/F4) · criado em 14/12/2026 · **sem data fixa**: o curso é montado e testado primeiro, depois submetido à universidade para aprovação e encaixe no calendário
 > Nada de código antes de fechar a seção 10 (decisões pendentes) e rodar os spikes da seção 6.1.
 
 ---
@@ -156,15 +156,15 @@ Não depender só da cor: perigo também tem **forma** (pontas), e coletáveis *
 
 ### 3.4 Tarefas de assets
 - [x] **A1** Personagem: manequim (D1). Paleta: seção 3.3 (D4).
-- [ ] **A2** Importar `Mannequin_Medium` + Rig_Medium como `AnimationLibrary` (validar no S3 se o root motion está desligado e se os loops vêm marcados).
-- [ ] **A3** Montar a cena-fonte da MeshLibrary (peça + `StaticBody3D` + caixa) e exportar `terreno.meshlib`.
-- [ ] **A4** Fazer as cenas prontas: `diamante.tscn`, `coracao.tscn`, `espinhos.tscn`, `checkpoint.tscn`, `mola.tscn`, `plataforma_movel.tscn`, `chegada.tscn` (sem script: os alunos escrevem os scripts, como hoje).
-- [ ] **A5** Montar a fase `mapa_1` em GridMap (plano X/Y em Z=0) + cenário de fundo + luz/ambiente.
-- [ ] **A6** Gerar os ícones 2D para o HUD (coração, diamante) e o ícone do app/export.
-- [ ] **A7** Créditos: CC0 não exige, mas citar "Kay Lousberg, kaylousberg.com" no README e no index. Remover as referências ao Sunny Land/Ansimuz.
-- [ ] **A8** Conferir o peso final do projeto base (alvo < 50 MB para download em aula).
-- [ ] **A9** Recolorir a textura do manequim (cópia de `mannequin_texture.png` com outro matiz) para o jogador se destacar do terreno azul.
-- [ ] **A10** Configurar o loop das animações na importação (Idle_A, Running_A, Jump_Idle). Manequim em **escala 0,6 só no modelo visual** (≈ 1,3 m, D14), nunca no `CharacterBody3D`. Cápsula de colisão ≈ raio 0,25 × altura 1,3. Pulo calibrado para ~3 blocos.
+- [x] **A2** Importar `Mannequin_Medium` + Rig_Medium como `AnimationLibrary` (validar no S3 se o root motion está desligado e se os loops vêm marcados). *Feito: `manequim.res` gerado por `tools/gerar_base.gd`.*
+- [x] **A3** Montar a cena-fonte da MeshLibrary (peça + `StaticBody3D` + caixa) e exportar `terreno.meshlib`. *Feito: `terreno_fonte.tscn` + `terreno.meshlib` (sem miniaturas: geradas headless).*
+- [ ] **A4** *(parcial: 19 cenas visuais em `Scenes/Props/` com pivô na base; faltam as cenas nomeadas por função, que nascem junto do gabarito na F2)* Fazer as cenas prontas: `diamante.tscn`, `coracao.tscn`, `espinhos.tscn`, `checkpoint.tscn`, `mola.tscn`, `plataforma_movel.tscn`, `chegada.tscn` (sem script: os alunos escrevem os scripts, como hoje).
+- [x] **A5** Montar a fase `mapa_1` em GridMap (plano X/Y em Z=0) + cenário de fundo + luz/ambiente. *Feito: 3 buracos, 3 plataformas, torres de fundo com neblina de profundidade; `tools/verificar_base.gd` 14/14.*
+- [x] **A6** Gerar os ícones 2D para o HUD (coração, diamante). *Feito: `Assets/UI/icone_*.png` 128 px, fundo transparente, por `tools/gerar_icones.gd`. Coração amarelo (é o mesmo objeto do coletável de vida). O ícone do app fica para a Aula 5.3.*
+- [ ] **A7** *(README do starter feito; o index e as aulas trocam os créditos na F4)* Créditos: CC0 não exige, mas citar "Kay Lousberg, kaylousberg.com" no README e no index. Remover as referências ao Sunny Land/Ansimuz.
+- [x] **A8** Conferir o peso final do projeto base (alvo < 50 MB para download em aula). *Assets KayKit: 3,1 MB.*
+- [x] **A9** Recolorir a textura do manequim (cópia de `mannequin_texture.png` com outro matiz) para o jogador se destacar do terreno azul.
+- [x] **A10** Configurar o loop das animações na importação (Idle_A, Running_A, Jump_Idle). Manequim em **escala 0,6 só no modelo visual** (≈ 1,3 m, D14), nunca no `CharacterBody3D`. Cápsula de colisão ≈ raio 0,25 × altura 1,3. Pulo calibrado para ~3 blocos.
 
 ---
 
@@ -295,7 +295,8 @@ Projeto descartável em `C:\GitHub\TutorialGodot\spikes-v2` (testes sem editor: 
 | **S4** câmera | ✅ **perspectiva FOV 35°**, **frontal reta** (sem inclinação) (capturas em `capturas/`). Na ortogonal, o fundo perde a escala e parece colado na frente | **D2 decidida**: perspectiva FOV 35°, visão frontal reta, câmera a ~18 m (com o personagem em 60%). Vistas em ângulo só no Curso 2 |
 | **S5** girar o mundo | ✅ trocar as travas (Z livre, X travado), o eixo de movimento e girar a câmera 90° com Tween: o jogador anda no novo eixo, **110/110 quadros no chão**, X parado em 0,0000 | O Curso 2 é viável. Os nodes 3D ficam justificados |
 | **S8** plataforma e mola | ✅ plataforma móvel horizontal e elevador: **desvio acumulado 0,000 m** após 2 ciclos, nunca sai do chão. Mola com força 12: sobe 3,70 m (teoria: 3,60) | `AnimatableBody3D` movida no `_PhysicsProcess` funciona sem truques. A física da mola bate com v²/2g, o que dá um bom momento de "física da escola" na aula |
-| S6, S7 | pendentes: S6 vai para a fase F1. S7 só depois da aprovação (F6) | — |
+| **S6** export Windows *(F1)* | ✅ release x86_64 com templates mono 4.8: build C# 2,7 s + export **19,6 s**. Saída: `Plataforma.exe` + `data_Plataforma_windows_x86_64/` = **193 arquivos, 184 MB** (73 MB em zip), com o runtime .NET 10 embutido. Roda a cena, C# ok, 240 fps (RTX). ⚠️ **Sem `.sln` o export falha** ("no solution file was found"), e sem a pasta `data_*` o jogo abre sem C# | O projeto base passa a trazer `Plataforma.sln`. Aula 5.3: o jogo é **a pasta inteira**, não só o `.exe` (zipar a pasta); os templates mono 4.8 têm 1,1 GB, então no laboratório eles vêm pré-instalados (já está na solicitação à TI) |
+| S7 | pendente: só depois da aprovação (F6) | — |
 
 **Achados visuais das capturas:**
 - O manequim original é **azul** e se confunde com o terreno azul → recolorir a textura do jogador (tarefa A9).
