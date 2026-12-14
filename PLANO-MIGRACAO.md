@@ -1,6 +1,6 @@
 # Plano de migração — Curso v2 (Godot 4.8 · KayKit · aulas em ciclos)
 
-> Status: **aprovado em 14/12/2026** · fase F0 (spikes) concluída no mesmo dia, ver 6.1.1 · **F1 concluída** (projeto base v2 na branch `v2` do starter, CSS/JS compartilhados na branch `v2` daqui; A4 e A7 terminam na F2/F4) · **F2 concluída** (gabarito com 1 tag por ciclo + testes por tag, ver 6.2.1) · criado em 14/12/2026 · **sem data fixa**: o curso é montado e testado primeiro, depois submetido à universidade para aprovação e encaixe no calendário
+> Status: **aprovado em 14/12/2026** · fase F0 (spikes) concluída no mesmo dia, ver 6.1.1 · **F1 concluída** (projeto base v2 na branch `v2` do starter, CSS/JS compartilhados na branch `v2` daqui; A4 e A7 terminam na F2/F4) · **F2 concluída** (gabarito com 1 tag por ciclo + testes por tag, ver 6.2.1) · **F3 em andamento**: piloto da Aula 2.1 escrito (ver 5.6), falta o ensaio cronometrado · criado em 14/12/2026 · **sem data fixa**: o curso é montado e testado primeiro, depois submetido à universidade para aprovação e encaixe no calendário
 > Nada de código antes de fechar a seção 10 (decisões pendentes) e rodar os spikes da seção 6.1.
 
 ---
@@ -266,6 +266,22 @@ O mesmo material serve para a aula presencial e para quem estuda sozinho. **Regr
 2. **Ensaio cronometrado** do piloto (você dando a aula para si mesmo ou para um colega). Ajustar tempos e o modelo.
 3. Só então converter o resto, módulo a módulo, sempre a partir do **projeto de referência pronto** daquele módulo (seção 6.2).
 
+### 5.6 Piloto escrito (F3, 14/12/2026)
+Aula 2.1 reescrita em `aulas/modulo-02.html` (branch `v2`), em **3 ciclos** (~75 min): o mundo 3D visto de lado → o corpo e o laço de física → a gravidade. As Aulas 2.2 e 2.3 continuam na versão antiga até a F4. Decisões que valem para as próximas aulas:
+
+- **Ciclo N ↔ tag `aula-X.Y-cN`, sempre.** Um ciclo sem código também ganha commit e tag, para a numeração não se desencontrar. Na 2.1, o ciclo 1 ("Player solto no ar em (2, 3, 0)") virou commit próprio; as tags antigas c1/c2 viraram c2/c3 (o gabarito foi refeito e todos os 31 commits passam nos testes).
+- **Abas:** "Aula · Desafio · Resumo". A aba Aula tem a **abertura** (o que funciona no fim + imagem do resultado + link do projeto inicial) e os ciclos; "Prática guiada" deixou de existir, porque ela agora está dentro de cada ciclo.
+- **Ponto de recuperação** = zip da tag no GitHub (`.../archive/refs/tags/aula-2.1-c2.zip`). O projeto inicial da aula é o zip de `aula-X.Y-inicio`.
+- **Imagens do resultado em WebP animado**, não GIF: `tools/testes/gravar.gd` (no gabarito) grava o `mapa_1` em tempo real e monta o WebP sem programa externo. 1,6 s de queda = 32 quadros, ~490 KB. Ficam em `assets/img/aula-X.Y/`.
+- **Realce automático (D9):** highlight.js 11.11.1 hospedado em `assets/vendor/highlight/` (sem CDN, pela rede da universidade). Só realça os blocos com `<code class="language-csharp">`; os blocos antigos, com spans manuais, ficam como estão até serem reescritos.
+- **Âncoras por ciclo** funcionando: `modulo-02.html#aula-2.1-ciclo-3` abre a aula e a aba certas (também `#desafio-1`, `#resumo-1`).
+- **Estudo autônomo:** perguntas de verificação com resposta (`details.pergunta`), seção "Erros comuns", dicas escalonadas + solução comentada no desafio, e o desafio com **critério de aceite**.
+- **"Sua vez" pode criar código que não está na tag** (na 2.1: limite de velocidade de queda). O texto avisa que esse código é do aluno e que nada depende dele.
+- **Consistência doc ↔ código** conferida à mão para a 2.1 (os blocos de `Player.cs` são iguais aos arquivos das tags c2 e c3). Vale virar script na F4 (6.3).
+- **Armadilha de CSS:** listas com `display: flex` (`.compare-card`, `.objective-list`, `.checklist`) quebram em colunas quando o `<li>` tem `<strong>`/`<code>` soltos. Envolver o texto num `<span>`.
+
+**Falta (com você):** ensaio cronometrado da 2.1 (`?professor` na URL mostra o roteiro) e conferir os passos de interface no editor 4.8 em português ("Anexar Script", "Modelo").
+
 ---
 
 ## 6. Testes e validação
@@ -309,11 +325,11 @@ Projeto descartável em `C:\GitHub\TutorialGodot\spikes-v2` (testes sem editor: 
 - O **projeto base v2** que o aluno baixa = a tag de início do Módulo 02 (cenas prontas, sem scripts, como hoje).
 
 #### 6.2.1 Gabarito construído (F2, 14/12/2026)
-Branch `gabarito` do repositório starter, em cima da `v2` (tudo local, nada publicado). Um commit por ciclo, com tag `aula-X.Y-cN`; cada aula tem também `aula-X.Y-inicio` e `aula-X.Y-fim`; `curso-1-fim` = jogo completo. O ciclo **é** o ponto de recuperação, então este mapa vira o esqueleto dos ciclos na F3/F4:
+Branch `gabarito` do repositório starter, em cima da `v2` (publicada no GitHub, com as tags). Um commit por ciclo, com tag `aula-X.Y-cN`; cada aula tem também `aula-X.Y-inicio` e `aula-X.Y-fim`; `curso-1-fim` = jogo completo. O ciclo **é** o ponto de recuperação, então este mapa vira o esqueleto dos ciclos na F3/F4:
 
 | Aula | Ciclos com código (tag `-cN`) |
 |---|---|
-| 2.1 Física | c1 script + laço `_velocity`/`MoveAndSlide` · c2 gravidade (Y para cima), Player solto no ar |
+| 2.1 Física | c1 Player solto no ar em (2, 3, 0) (sem código) · c2 script + laço `_velocity`/`MoveAndSlide` · c3 gravidade (Y para cima) |
 | 2.2 Input | c1 ações `move_left/right` + movimento em X · c2 ação `jump` + pulo do chão |
 | 2.3 Personagem | c1 girar o modelo (±90° em Y, no lugar do FlipH) · c2 animação por estado (idle/run/jump/fall) + blend 0,15 s |
 | 3.1 Mundo | c1 pintar no GridMap (escadinha com bloco decorado) |

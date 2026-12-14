@@ -3,6 +3,11 @@
 
 let currentLesson = 1;
 
+// Pasta assets/ (de onde este arquivo foi carregado), para achar o highlight.js local
+const CURSO_ASSETS = (document.currentScript && document.currentScript.src)
+  ? document.currentScript.src.replace(/curso\.js(\?.*)?$/, '')
+  : '../assets/';
+
 function moduleLabel() {
   const el = document.getElementById('progress-label');
   return el ? el.textContent.split(' · ')[0] : '';
@@ -55,7 +60,34 @@ function toggleHint(btn) {
   btn.classList.toggle('open');
 }
 
-// ───────── v2: modo professor e botão de copiar ─────────
+// ───────── v2: realce automático, âncoras, modo professor e botão de copiar ─────────
+
+// Realce de sintaxe (D9): só nos blocos marcados com <code class="language-...">.
+// Os blocos antigos, com <span class="kw"> feitos à mão, continuam como estão.
+function realcarCodigo() {
+  const blocos = document.querySelectorAll('pre code[class*="language-"]');
+  if (!blocos.length) return;
+  const s = document.createElement('script');
+  s.src = CURSO_ASSETS + 'vendor/highlight/highlight.min.js';
+  s.onload = () => blocos.forEach(b => window.hljs.highlightElement(b));
+  document.head.appendChild(s);
+}
+
+// Âncoras por ciclo (modulo-02.html#aula-2.1-ciclo-2): abre a aula e a aba certas e rola até o alvo
+function irParaAncora() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const alvo = id && document.getElementById(id);
+  if (!alvo) return;
+  const aula = alvo.closest('.lesson-content');
+  if (!aula) return;
+  if (!aula.classList.contains('active')) goLesson(Number(aula.id.split('-')[1]));
+  const painel = alvo.closest('[id^="conteudo-"], [id^="pratica-"], [id^="desafio-"], [id^="resumo-"]');
+  if (painel && painel.style.display === 'none') {
+    const btn = aula.querySelector(`.lesson-tab[onclick*="'${painel.id}'"]`);
+    if (btn) switchTab(btn, painel.id);
+  }
+  alvo.scrollIntoView();
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   // Modo professor: só aparece o botão se a página tiver notas do professor
@@ -75,6 +107,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.body.appendChild(btn);
   }
+
+  realcarCodigo();
+  irParaAncora();
+  window.addEventListener('hashchange', irParaAncora);
 
   // Copiar código
   document.querySelectorAll('.code-block').forEach(block => {

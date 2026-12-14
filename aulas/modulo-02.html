@@ -43,7 +43,7 @@
         </div>
         <ul class="sidebar-nav module-lessons">
           <li class="active" id="nav-1" onclick="goLesson(1)">
-            <a href="#"><span class="nav-num">2.1</span>CharacterBody2D e física</a>
+            <a href="#"><span class="nav-num">2.1</span>CharacterBody3D e física</a>
           </li>
           <li id="nav-2" onclick="goLesson(2)">
             <a href="#"><span class="nav-num">2.2</span>Input: ações, não teclas</a>
@@ -88,12 +88,12 @@
     <div class="lesson-content active" id="lesson-1">
       <div class="lesson-header">
         <div class="lesson-eyebrow">Módulo 02 · Aula 2.1</div>
-        <h1 class="lesson-title">CharacterBody2D e o sistema de física</h1>
-        <p class="lesson-subtitle">Entender qual tipo de corpo físico usar e como o Godot gerencia movimento e colisão para personagens jogáveis.</p>
+        <h1 class="lesson-title">CharacterBody3D e o sistema de física</h1>
+        <p class="lesson-subtitle">Entender o mundo 3D visto de lado, escolher o corpo físico certo para o personagem e escrever o primeiro script de física: a gravidade.</p>
         <div class="lesson-meta">
           <span class="meta-pill">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            ~25 minutos
+            ~75 minutos · 3 ciclos
           </span>
           <span class="meta-pill">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -103,278 +103,350 @@
       </div>
 
       <div class="lesson-tabs">
-        <button class="lesson-tab active" onclick="switchTab(this, 'conteudo-1')">Conteúdo</button>
-        <button class="lesson-tab" onclick="switchTab(this, 'pratica-1')">Prática guiada</button>
+        <button class="lesson-tab active" onclick="switchTab(this, 'conteudo-1')">Aula</button>
         <button class="lesson-tab" onclick="switchTab(this, 'desafio-1')">Desafio</button>
         <button class="lesson-tab" onclick="switchTab(this, 'resumo-1')">Resumo</button>
       </div>
 
       <div id="conteudo-1">
-        <h2>O sistema de coordenadas 2D</h2>
-        <p>Antes de mover qualquer coisa, é preciso entender como o Godot organiza o espaço. Quem aprendeu o plano cartesiano na matemática vai precisar ajustar uma intuição importante: <strong>o eixo Y é invertido</strong>.</p>
 
-        <div class="diagram-box">
-          <div class="diagram-title">Como a tela do Godot 2D é organizada</div>
-          <div style="position: relative; background: var(--bg); border: 2px dashed var(--border-strong); border-radius: 8px; height: 210px; margin-bottom: 1rem; overflow: hidden; font-family: var(--font-mono); font-size: 11px;">
-
-            <!-- Origem -->
-            <div style="position: absolute; top: 10px; left: 10px; color: var(--accent); font-weight: 600; line-height: 1;">(0, 0)</div>
-            <div style="position: absolute; top: 30px; left: 16px; width: 8px; height: 8px; background: var(--accent); border-radius: 50%;"></div>
-
-            <!-- Eixo X -->
-            <div style="position: absolute; top: 33px; left: 28px; right: 24px; height: 2px; background: var(--border-strong);"></div>
-            <div style="position: absolute; top: 27px; right: 14px; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 10px solid var(--border-strong);"></div>
-            <div style="position: absolute; top: 14px; right: 20px; color: var(--text-secondary);">+X → direita</div>
-
-            <!-- Eixo Y -->
-            <div style="position: absolute; top: 42px; left: 19px; bottom: 24px; width: 2px; background: var(--border-strong);"></div>
-            <div style="position: absolute; bottom: 14px; left: 13px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 10px solid var(--border-strong);"></div>
-            <div style="position: absolute; bottom: 10px; left: 30px; color: var(--text-secondary);">+Y ↓ baixo</div>
-
-            <!-- Player -->
-            <div style="position: absolute; top: 105px; left: 175px;">
-              <div style="width: 18px; height: 18px; background: var(--accent); border-radius: 4px; opacity: 0.85;"></div>
-              <div style="color: var(--text-muted); font-size: 10px; margin-top: 3px; white-space: nowrap;">(175, 105)</div>
-            </div>
-
-            <!-- Setas de direção ao redor do player -->
-            <div style="position: absolute; top: 84px; left: 179px; color: var(--blue); font-family: var(--font-mono); font-size: 12px; font-weight: 600;">−Y</div>
-            <div style="position: absolute; top: 134px; left: 179px; color: var(--red); font-family: var(--font-mono); font-size: 12px; font-weight: 600;">+Y</div>
-            <div style="position: absolute; top: 108px; left: 148px; color: var(--red); font-family: var(--font-mono); font-size: 12px; font-weight: 600;">−X</div>
-            <div style="position: absolute; top: 108px; left: 202px; color: var(--blue); font-family: var(--font-mono); font-size: 12px; font-weight: 600;">+X</div>
-
-            <!-- Label da tela -->
-            <div style="position: absolute; top: 8px; left: 50%; transform: translateX(-50%); color: var(--text-muted); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;">Tela do jogo</div>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <div style="background: var(--blue-light); border: 1px solid #B5D4F4; border-radius: 6px; padding: 10px 12px; font-size: 13px; color: #1A3F6B;">
-              <div style="font-weight: 600; margin-bottom: 4px;">Movimento horizontal</div>
-              <code style="display: block; background: none; border: none; padding: 0; font-size: 12px; color: #1A3F6B; margin-bottom: 2px;">velocity.X = +200</code>
-              <span style="font-size: 12px;">→ move para a direita</span>
-              <code style="display: block; background: none; border: none; padding: 0; font-size: 12px; color: #1A3F6B; margin-top: 6px; margin-bottom: 2px;">velocity.X = -200</code>
-              <span style="font-size: 12px;">← move para a esquerda</span>
-            </div>
-            <div style="background: var(--red-light); border: 1px solid #E8B0B0; border-radius: 6px; padding: 10px 12px; font-size: 13px; color: #7A2020;">
-              <div style="font-weight: 600; margin-bottom: 4px;">Movimento vertical</div>
-              <code style="display: block; background: none; border: none; padding: 0; font-size: 12px; color: #7A2020; margin-bottom: 2px;">velocity.Y = +980</code>
-              <span style="font-size: 12px;">↓ gravidade (cai)</span>
-              <code style="display: block; background: none; border: none; padding: 0; font-size: 12px; color: #7A2020; margin-top: 6px; margin-bottom: 2px;">velocity.Y = -500</code>
-              <span style="font-size: 12px;">↑ pulo (sobe)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="callout warning">
-          <div class="callout-label">Diferença em relação à matemática</div>
-          <p>No plano cartesiano da matemática, Y positivo aponta para <strong>cima</strong> e a origem fica no centro. Na tela do computador (e no Godot), a origem <strong>(0, 0) fica no canto superior esquerdo</strong> e Y positivo aponta para <strong>baixo</strong> — porque é assim que pixels são endereçados na memória de vídeo. Toda engine 2D segue essa convenção.</p>
-        </div>
-
-        <h2>Qual tipo de corpo físico usar?</h2>
-        <p>O Godot tem três tipos de corpo 2D para coisas que colidem. A escolha errada não quebra o jogo imediatamente — mas vai te criar bugs difíceis de diagnosticar mais tarde.</p>
-
-        <div class="compare-grid" style="grid-template-columns: 1fr 1fr 1fr;">
-          <div class="compare-card">
-            <div class="cc-label" style="color: var(--accent);">
-              <a href="https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html" target="_blank" rel="noopener" class="doc-link">CharacterBody2D</a>
-            </div>
+        <div class="abertura">
+          <div>
+            <h2>No fim desta aula</h2>
+            <p>O personagem começa solto no ar, cai e para em cima do chão. Ainda não anda nem pula (isso é a Aula 2.2), mas já obedece à física que <strong>você</strong> escreveu.</p>
             <ul>
-              <li>Você move via<br><code>Velocity</code> + <code>MoveAndSlide()</code></li>
-              <li>Colide mas não é empurrado pela física</li>
-              <li>Gravidade é manual — você escreve no código</li>
-              <li><strong>Use para:</strong> personagem jogável, inimigos</li>
+              <li><strong>Ciclo 1:</strong> o mundo 3D visto de lado (eixos e a trava do Z)</li>
+              <li><strong>Ciclo 2:</strong> o corpo do personagem e o laço de física</li>
+              <li><strong>Ciclo 3:</strong> a gravidade</li>
+            </ul>
+            <p>Cada ciclo tem quatro etapas: <strong>Conceito</strong>, <strong>Demonstração</strong>, <strong>Sua vez</strong> e <strong>Checkpoint</strong>. Se estiver estudando sozinho, faça você mesmo os passos da Demonstração e siga em frente só quando o Checkpoint bater.</p>
+            <a href="https://github.com/pereiratf/godot-tutorial-starter/archive/refs/tags/aula-2.1-inicio.zip" style="display: inline-block; margin-top: 6px; padding: 8px 16px; background: var(--accent); color: white; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500;">⬇ Baixar o projeto base (aula-2.1-inicio)</a>
+          </div>
+          <figure class="resultado" style="margin: 0;">
+            <img src="../assets/img/aula-2.1/queda.webp" width="560" height="458" alt="O personagem, um boneco de testes laranja e branco, cai de um ponto acima do chão e para sobre os blocos azuis.">
+            <figcaption>O resultado ao final da aula.</figcaption>
+          </figure>
+        </div>
+
+        <div class="nota-professor">
+          <p><strong>Tempo total:</strong> ~75 min (ciclo 1: 20 · ciclo 2: 25 · ciclo 3: 25 · desafio: 5). Se atrasar, o "Sua vez" do ciclo 3 pode virar atividade de casa sem prejudicar a Aula 2.2.</p>
+          <p><strong>Antes da aula:</strong> abra o projeto base uma vez no computador do laboratório. A primeira abertura importa os modelos 3D e demora; melhor que isso não aconteça na frente da turma.</p>
+        </div>
+
+        <!-- ───────────── Ciclo 1 ───────────── -->
+        <section class="ciclo" id="aula-2.1-ciclo-1">
+          <div class="ciclo-header">
+            <span class="ciclo-num"><a href="#aula-2.1-ciclo-1">Ciclo 1</a></span>
+            <span class="ciclo-titulo">O mundo 3D visto de lado</span>
+            <span class="ciclo-tempo">~20 min</span>
+          </div>
+
+          <div class="etapa etapa-conceito">
+            <div class="etapa-label">Conceito</div>
+            <p>O jogo é <strong>3D</strong>, mas a câmera olha de lado e o personagem só se move num plano. Esse truque é chamado de <em>2.5D</em>: os modelos têm volume, luz e sombra, mas a jogabilidade é de plataforma clássica.</p>
+            <p>No 3D do Godot, cada posição tem três números <code>(X, Y, Z)</code>, medidos em <strong>metros</strong>. Cada bloco do chão tem 1 m.</p>
+
+            <div class="diagram-box">
+              <div class="diagram-title">Os três eixos, vistos pela câmera do jogo</div>
+              <svg viewBox="0 0 560 210" width="100%" role="img" aria-label="Diagrama: o eixo X aponta para a direita, o Y para cima e o Z sai da tela, em direção à câmera.">
+                <rect x="0" y="160" width="560" height="50" style="fill: var(--blue-light); stroke: #B5D4F4;"/>
+                <text x="14" y="190" style="fill: #1A3F6B; font-family: var(--font-mono); font-size: 11px;">chão: o topo está em Y = 0</text>
+                <line x1="120" y1="160" x2="330" y2="160" style="stroke: var(--blue); stroke-width: 3;"/>
+                <polygon points="330,153 346,160 330,167" style="fill: var(--blue);"/>
+                <text x="290" y="150" style="fill: var(--blue); font-family: var(--font-mono); font-size: 13px; font-weight: 600;">+X direita</text>
+                <line x1="120" y1="160" x2="120" y2="40" style="stroke: var(--red); stroke-width: 3;"/>
+                <polygon points="113,40 120,24 127,40" style="fill: var(--red);"/>
+                <text x="132" y="36" style="fill: var(--red); font-family: var(--font-mono); font-size: 13px; font-weight: 600;">+Y cima</text>
+                <circle cx="120" cy="160" r="11" style="fill: var(--surface); stroke: var(--accent); stroke-width: 2.5;"/>
+                <circle cx="120" cy="160" r="3.5" style="fill: var(--accent);"/>
+                <text x="40" y="130" style="fill: var(--accent); font-family: var(--font-mono); font-size: 13px; font-weight: 600;">+Z sai</text>
+                <text x="40" y="146" style="fill: var(--accent); font-family: var(--font-mono); font-size: 11px;">da tela</text>
+                <rect x="210" y="88" width="16" height="30" rx="5" style="fill: var(--amber); opacity: 0.85;"/>
+                <text x="232" y="98" style="fill: var(--text-secondary); font-family: var(--font-mono); font-size: 11px;">Player em (2, 3, 0)</text>
+                <line x1="218" y1="120" x2="218" y2="158" style="stroke: var(--text-muted); stroke-dasharray: 4 3;"/>
+                <text x="224" y="142" style="fill: var(--text-muted); font-family: var(--font-mono); font-size: 11px;">3 m</text>
+                <rect x="418" y="30" width="120" height="96" rx="8" style="fill: var(--surface-alt); stroke: var(--border);"/>
+                <text x="430" y="52" style="fill: var(--text-primary); font-family: var(--font-mono); font-size: 11px; font-weight: 600;">Trava do Z</text>
+                <text x="430" y="72" style="fill: var(--text-secondary); font-family: var(--font-mono); font-size: 11px;">O Player nunca</text>
+                <text x="430" y="88" style="fill: var(--text-secondary); font-family: var(--font-mono); font-size: 11px;">sai de Z = 0:</text>
+                <text x="430" y="108" style="fill: var(--text-secondary); font-family: var(--font-mono); font-size: 11px;">anda no plano XY</text>
+              </svg>
+            </div>
+
+            <p>Duas regras guiam o resto do curso:</p>
+            <ul>
+              <li><strong>Y aponta para cima.</strong> Subir é somar no Y; cair é subtrair. (Em muitas ferramentas 2D, e na tela do computador, é o contrário. Se você já mexeu com 2D, cuidado com esse hábito.)</li>
+              <li><strong>O Z fica travado em 0.</strong> O Player tem a opção <strong>Axis Lock → Linear Z</strong> ligada: a física nunca move o personagem para frente ou para trás da tela. O cenário pode ter coisas em outros Z (o fundo, por exemplo), mas o jogador vive no plano Z = 0.</li>
             </ul>
           </div>
-          <div class="compare-card">
-            <div class="cc-label" style="color: var(--blue);">
-              <a href="https://docs.godotengine.org/en/stable/classes/class_rigidbody2d.html" target="_blank" rel="noopener" class="doc-link">RigidBody2D</a>
+
+          <div class="etapa etapa-demo">
+            <div class="etapa-label">Demonstração</div>
+            <ol>
+              <li>Abra o projeto base no Godot: no Gerenciador de Projetos, use <strong>Importar</strong> e escolha o <code>project.godot</code> da pasta extraída.</li>
+              <li>Abra <code>Scenes/World/mapa_1.tscn</code>. Na árvore da cena aparecem o terreno (um <code>GridMap</code>), o <code>Player</code>, a <code>Camera3D</code> e os objetos da fase.</li>
+              <li>Selecione o <code>Player</code> e arraste a seta verde (Y) do gizmo para cima. No Inspector, em <strong>Transform → Position</strong>, só o Y muda. Arraste a seta vermelha (X): agora muda o X.</li>
+              <li>Abra a cena do personagem (<code>Scenes/Player/player.tscn</code>) e mostre no Inspector a seção <strong>Axis Lock</strong>, com <strong>Linear Z</strong> marcado.</li>
+              <li>Volte ao <code>mapa_1</code>, pressione <kbd>F5</kbd> e observe o personagem parado onde foi colocado.</li>
+            </ol>
+          </div>
+
+          <div class="nota-professor">
+            <p><strong>Pergunta para a turma (antes do passo 3):</strong> "se eu quero o boneco 3 m acima do chão, qual número eu mudo?". Deixe alguém responder Z para mostrar que Z é a profundidade.</p>
+            <p><strong>No checkpoint:</strong> com o Player solto no ar, o F5 mostra o boneco flutuando. Pergunte "por que ele não cai?" e não responda ainda: é o gancho dos ciclos 2 e 3.</p>
+          </div>
+
+          <div class="etapa etapa-sua-vez">
+            <div class="etapa-label">Sua vez</div>
+            <p>No <code>mapa_1</code>, coloque o <code>Player</code> <strong>3 m acima do chão</strong>, sem mudar o X: a posição final deve ser <code>(2, 3, 0)</code>. Digite os valores no Inspector para ficarem exatos.</p>
+            <p>Depois, descubra pelo Inspector: em que X e Y está a plataforma mais alta da fase (<code>Plataformas → Plataforma6x21</code>)? E a câmera, em que Z ela está?</p>
+          </div>
+
+          <div class="etapa etapa-checkpoint">
+            <div class="etapa-label">Checkpoint</div>
+            <p>Com <kbd>F5</kbd>, o personagem aparece <strong>parado no ar</strong>, um pouco acima do chão, como na imagem. A câmera está em Z = 18: é por isso que tudo em Z = 0 aparece "de lado".</p>
+            <figure class="resultado">
+              <img src="../assets/img/aula-2.1/no-ar.webp" width="560" height="458" loading="lazy" alt="O personagem parado no ar, acima dos blocos azuis do chão.">
+              <figcaption>Ninguém disse ao personagem que ele deve cair. Ainda.</figcaption>
+            </figure>
+            <a class="recuperacao" href="https://github.com/pereiratf/godot-tutorial-starter/archive/refs/tags/aula-2.1-c1.zip">⤓ Travou? Baixe o projeto como deve estar agora (aula-2.1-c1)</a>
+          </div>
+        </section>
+
+        <!-- ───────────── Ciclo 2 ───────────── -->
+        <section class="ciclo" id="aula-2.1-ciclo-2">
+          <div class="ciclo-header">
+            <span class="ciclo-num"><a href="#aula-2.1-ciclo-2">Ciclo 2</a></span>
+            <span class="ciclo-titulo">O corpo do personagem e o laço de física</span>
+            <span class="ciclo-tempo">~25 min</span>
+          </div>
+
+          <div class="etapa etapa-conceito">
+            <div class="etapa-label">Conceito</div>
+            <p>Para colidir com o mundo, um objeto precisa de um <strong>corpo físico</strong>. O Godot tem três tipos principais, e a escolha muda quem manda no movimento:</p>
+
+            <div class="compare-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+              <div class="compare-card">
+                <div class="cc-label" style="color: var(--accent);">
+                  <a href="https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html" target="_blank" rel="noopener" class="doc-link">CharacterBody3D</a>
+                </div>
+                <ul>
+                  <li><span><strong>O seu código</strong> manda: você define a velocidade</span></li>
+                  <li><span>Colide, mas a física não o empurra</span></li>
+                  <li><span>Sem gravidade automática</span></li>
+                  <li><span><strong>Use para:</strong> o jogador, inimigos</span></li>
+                </ul>
+              </div>
+              <div class="compare-card">
+                <div class="cc-label" style="color: var(--blue);">
+                  <a href="https://docs.godotengine.org/en/stable/classes/class_rigidbody3d.html" target="_blank" rel="noopener" class="doc-link">RigidBody3D</a>
+                </div>
+                <ul>
+                  <li><span><strong>A física</strong> manda: você aplica forças</span></li>
+                  <li><span>Gravidade, inércia e quique automáticos</span></li>
+                  <li><span>Difícil de controlar com precisão</span></li>
+                  <li><span><strong>Use para:</strong> caixas, bolas, destroços</span></li>
+                </ul>
+              </div>
+              <div class="compare-card">
+                <div class="cc-label" style="color: var(--text-muted);">
+                  <a href="https://docs.godotengine.org/en/stable/classes/class_staticbody3d.html" target="_blank" rel="noopener" class="doc-link">StaticBody3D</a>
+                </div>
+                <ul>
+                  <li><span><strong>Ninguém</strong> move: só colide</span></li>
+                  <li><span>O mais leve dos três</span></li>
+                  <li><span>O terreno do <code>GridMap</code> já se comporta assim</span></li>
+                  <li><span><strong>Use para:</strong> chão, paredes</span></li>
+                </ul>
+              </div>
             </div>
-            <ul>
-              <li>Física simulada automaticamente</li>
-              <li>Você aplica forças, não posição direta</li>
-              <li>Gravidade, inércia, bounce são automáticos</li>
-              <li><strong>Use para:</strong> caixas, projéteis, objetos físicos</li>
-            </ul>
-          </div>
-          <div class="compare-card">
-            <div class="cc-label" style="color: var(--text-muted);">
-              <a href="https://docs.godotengine.org/en/stable/classes/class_staticbody2d.html" target="_blank" rel="noopener" class="doc-link">StaticBody2D</a>
+
+            <p>Num jogo de plataforma, o pulo precisa responder na hora e ter sempre a mesma altura. Por isso o <code>Player</code> é um <code>CharacterBody3D</code>: você troca a física automática por controle total.</p>
+
+            <p>O movimento acontece no <code>_PhysicsProcess</code>, que o Godot chama 60 vezes por segundo, sempre no mesmo ritmo. A cada chamada, o código segue o mesmo laço:</p>
+            <div class="diagram-box">
+              <div class="diagram-title">O laço de física, a cada quadro</div>
+              <div class="loop-step">
+                <div class="loop-arrow">1</div>
+                <div class="loop-label">Lê</div>
+                <div class="loop-desc"><code>_velocity = Velocity;</code> pega a velocidade como ficou no quadro anterior</div>
+              </div>
+              <div class="loop-step">
+                <div class="loop-arrow">2</div>
+                <div class="loop-label">Modifica</div>
+                <div class="loop-desc">gravidade, andar, pulo... tudo mexe em <code>_velocity</code></div>
+              </div>
+              <div class="loop-step">
+                <div class="loop-arrow">3</div>
+                <div class="loop-label">Grava</div>
+                <div class="loop-desc"><code>Velocity = _velocity;</code> devolve o resultado para o corpo</div>
+              </div>
+              <div class="loop-step">
+                <div class="loop-arrow">4</div>
+                <div class="loop-label">Move</div>
+                <div class="loop-desc"><a href="https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html#class-characterbody3d-method-move-and-slide" target="_blank" rel="noopener" class="doc-link"><code>MoveAndSlide()</code></a> move o corpo e resolve as colisões</div>
+              </div>
             </div>
-            <ul>
-              <li>Não se move — só colide</li>
-              <li>Mais eficiente que os outros dois</li>
-              <li>Pode ter fricção e material físico</li>
-              <li><strong>Use para:</strong> chão, paredes, plataformas</li>
-            </ul>
+
+            <div class="callout warning">
+              <div class="callout-label">Por que ler e gravar de novo todo quadro?</div>
+              <p>O <code>MoveAndSlide()</code> <strong>reescreve</strong> o <code>Velocity</code> ao bater em algo: zera o Y quando o personagem pousa e o X quando bate numa parede. Lendo de novo no começo, você sempre parte da velocidade real, já corrigida pelas colisões.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="callout tip">
-          <div class="callout-label">Por que não usar RigidBody2D para o player?</div>
-          <p>Com <code>RigidBody2D</code> você perde controle direto da posição. A física acumula forças — um pulo acaba sendo o resultado de impulsos, fricção e gravidade interagindo. Conseguir um "game feel" preciso (pulo responsivo, cancelamento de pulo, dash) fica muito mais difícil. <code>CharacterBody2D</code> te dá controle total a custo de implementar a gravidade você mesmo — o que é simples e vale a pena.</p>
-        </div>
+          <div class="etapa etapa-demo">
+            <div class="etapa-label">Demonstração</div>
+            <ol>
+              <li>Abra <code>player.tscn</code>, selecione o node raiz <code>Player</code> e clique em <strong>Anexar Script</strong> (o ícone de pergaminho com um <strong>+</strong>, no topo da árvore da cena).</li>
+              <li>Na janela: linguagem <strong>C#</strong>; <strong>desmarque "Modelo" (Template)</strong>, senão o Godot gera um código pronto de movimento; caminho <code>res://Scenes/Player/Player.cs</code>, com <strong>P maiúsculo</strong>.</li>
+              <li>Escreva o laço:</li>
+            </ol>
 
-        <h2>MoveAndSlide() — o motor do movimento</h2>
-        <p>O <a href="https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html#class-characterbody2d-method-move-and-slide" target="_blank" rel="noopener" class="doc-link"><code>MoveAndSlide()</code></a> é o método que faz o <code>CharacterBody2D</code> se mover respeitando colisões. Ele não recebe parâmetros — lê a propriedade <a href="https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html#class-characterbody2d-property-velocity" target="_blank" rel="noopener" class="doc-link"><code>Velocity</code></a> do próprio body, tenta mover essa distância, e se encontrar um colisor no caminho, desliza ao longo da superfície em vez de parar abruptamente.</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-filename">Scenes/Player/Player.cs</span>
+                <span class="code-lang">C#</span>
+              </div>
+              <pre><code class="language-csharp">using Godot;
 
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-filename">Player.cs — uso mínimo</span>
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><span class="kw">private</span> <span class="tp">Vector2</span> _velocity;
-
-<span class="kw">public override void</span> <span class="fn">_PhysicsProcess</span>(<span class="kw">double</span> delta)
+public partial class Player : CharacterBody3D
 {
-    _velocity = Velocity;  <span class="cm">// relê o estado que o MoveAndSlide resolveu</span>
+    private Vector3 _velocity;
 
-    <span class="cm">// ... modifica _velocity ...</span>
-
-    Velocity = _velocity;  <span class="cm">// grava de volta</span>
-    <span class="fn">MoveAndSlide</span>();       <span class="cm">// move o body e resolve colisões</span>
-}</pre>
-        </div>
-
-        <div class="callout warning">
-          <div class="callout-label">Por que reler Velocity todo frame</div>
-          <p>A linha <code>_velocity = Velocity;</code> no topo não é opcional: o <code>MoveAndSlide()</code> <strong>reescreve</strong> a propriedade <code>Velocity</code> ao resolver colisões (zera o Y ao pousar, o X ao bater na parede). Reler garante que você continua do estado real resolvido. Se tratar <code>_velocity</code> como fonte única e parar de reler, o valor da queda fica "preso" e o personagem despenca em velocidade máxima ao sair de uma borda.</p>
-        </div>
-
-        <p>Após chamar <code>MoveAndSlide()</code>, você pode consultar o estado da colisão com três métodos:</p>
-
-        <div class="diagram-box">
-          <div class="diagram-title">Métodos de estado pós-movimento</div>
-          <div class="loop-step">
-            <div class="loop-label"><a href="https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html#class-characterbody2d-method-is-on-floor" target="_blank" rel="noopener" class="doc-link"><code>IsOnFloor()</code></a></div>
-            <div class="loop-desc">O body está em contato com uma superfície abaixo. Use para detectar se pode pular.</div>
-          </div>
-          <div class="loop-step">
-            <div class="loop-label"><a href="https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html#class-characterbody2d-method-is-on-wall" target="_blank" rel="noopener" class="doc-link"><code>IsOnWall()</code></a></div>
-            <div class="loop-desc">O body bateu numa parede lateral. Útil para wall jump e escalada.</div>
-          </div>
-          <div class="loop-step">
-            <div class="loop-label"><a href="https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html#class-characterbody2d-method-is-on-ceiling" target="_blank" rel="noopener" class="doc-link"><code>IsOnCeiling()</code></a></div>
-            <div class="loop-desc">O body colidiu com uma superfície acima. Cancelar velocidade Y evita "grudar" no teto.</div>
-          </div>
-        </div>
-
-        <h2>Gravidade manual — por que é assim?</h2>
-        <p>O <code>CharacterBody2D</code> não tem gravidade automática. Isso é uma escolha de design do Godot: ele não quer assumir nada sobre o seu jogo. Você adiciona gravidade incrementando <code>Velocity.Y</code> a cada frame de física:</p>
-
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-filename">Player.cs — com gravidade</span>
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><span class="kw">public partial class</span> <span class="tp">Player</span> : <span class="tp">CharacterBody2D</span>
-{
-    [<span class="at">Export</span>] <span class="kw">public float</span> Gravity = <span class="nm">980f</span>; <span class="cm">// pixels/segundo²</span>
-
-    <span class="kw">private</span> <span class="tp">Vector2</span> _velocity;
-
-    <span class="kw">public override void</span> <span class="fn">_PhysicsProcess</span>(<span class="kw">double</span> delta)
+    public override void _PhysicsProcess(double delta)
     {
-        _velocity = Velocity;
+        _velocity = Velocity;  // relê o estado que o MoveAndSlide resolveu
 
-        <span class="cm">// Aplica gravidade somente quando no ar</span>
-        <span class="kw">if</span> (!<span class="fn">IsOnFloor</span>())
-            _velocity.Y += Gravity * (<span class="kw">float</span>)delta;
+        // ... aqui entram gravidade, movimento e pulo ...
 
-        Velocity = _velocity;
-        <span class="fn">MoveAndSlide</span>();
+        Velocity = _velocity;  // grava de volta
+        MoveAndSlide();        // move o corpo e resolve as colisões
     }
-}</pre>
-        </div>
-
-        <h2>O loop de física do personagem</h2>
-        <p>Em cada frame de física, o código do personagem segue sempre a mesma sequência:</p>
-
-        <div class="diagram-box">
-          <div class="diagram-title">Sequência em _PhysicsProcess a cada frame</div>
-          <div class="loop-step">
-            <div class="loop-arrow">1</div>
-            <div class="loop-label">Lê input</div>
-            <div class="loop-desc"><code>Input.GetAxis()</code>, <code>Input.IsActionJustPressed()</code></div>
-          </div>
-          <div class="loop-step">
-            <div class="loop-arrow">2</div>
-            <div class="loop-label">Aplica gravidade</div>
-            <div class="loop-desc"><code>_velocity.Y += Gravity * delta</code> se não estiver no chão</div>
-          </div>
-          <div class="loop-step">
-            <div class="loop-arrow">3</div>
-            <div class="loop-label">Calcula velocidade</div>
-            <div class="loop-desc">Define <code>_velocity.X</code> pelo input; aplica pulo se condições OK</div>
-          </div>
-          <div class="loop-step">
-            <div class="loop-arrow">4</div>
-            <div class="loop-label">MoveAndSlide()</div>
-            <div class="loop-desc">Move o body, resolve colisões, atualiza <code>IsOnFloor()</code></div>
-          </div>
-        </div>
-
-        <p>Essa sequência importa: <code>IsOnFloor()</code> só retorna o valor correto <em>depois</em> que <code>MoveAndSlide()</code> rodou. Detectar pulo antes de mover pode dar resultados incorretos em bordas de plataforma.</p>
-      </div>
-
-      <div id="pratica-1" style="display:none">
-        <h2>Personagem que cai</h2>
-        <p>Antes de adicionar controles, vamos ver o personagem respondendo à gravidade. A cena já está pronta no projeto base — o foco aqui é escrever o primeiro script de física.</p>
-
-        <div class="callout info">
-          <div class="callout-label">Projeto base deste módulo</div>
-          <p>Baixe e abra o projeto base antes de continuar. Ele contém a cena <code>player.tscn</code> (CharacterBody2D + AnimatedSprite2D + CollisionShape2D, sem script) e a cena <code>mapa_1.tscn</code> com chão e plataformas para testes. Animações e TileMapLayer serão abordados num módulo futuro.</p>
-          <a href="https://github.com/pereiratf/godot-tutorial-starter/releases/latest" style="display: inline-block; margin-top: 10px; padding: 8px 16px; background: var(--accent); color: white; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500;">⬇ Baixar projeto base</a>
-        </div>
-
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">1</div>
-            <div class="step-body">
-              <strong>Abra o projeto no Godot</strong>
-              <p>Extraia o zip, abra o Godot e importe a pasta. Confirme que as cenas <code>Scenes/Player/player.tscn</code> e <code>Scenes/World/mapa_1.tscn</code> aparecem no FileSystem. Abra <code>mapa_1.tscn</code> e pressione F5 — o personagem deve aparecer parado no ar, sem cair (sem script ainda).</p>
+}</code></pre>
             </div>
+
+            <ol start="4">
+              <li>Rode com <kbd>F5</kbd>: nada muda, porque o laço ainda não mexe na velocidade.</li>
+              <li>Para provar que o laço funciona, acrescente no lugar do comentário uma linha de teste: <code>_velocity.X = 2;</code>. Rode: o personagem desliza para a direita, flutuando, a 2 m/s.</li>
+            </ol>
           </div>
-          <div class="step">
-            <div class="step-num">2</div>
-            <div class="step-body">
-              <strong>Crie o script de gravidade</strong>
-              <p>Abra <code>Player.tscn</code>. Selecione o node raiz <code>Player</code> → ícone de script → Criar. Godot gera <code>Player.cs</code> automaticamente. Cole o código abaixo.</p>
+
+          <div class="nota-professor">
+            <p><strong>Erro de propósito:</strong> com a linha de teste no lugar, comente o <code>Velocity = _velocity;</code> e rode. O boneco não se move. Pergunte por quê: o <code>MoveAndSlide()</code> só lê a propriedade <code>Velocity</code>; mudar a variável <code>_velocity</code> sozinha não tem efeito. Descomente e siga.</p>
+            <p><strong>Se o build falhar</strong> com "class name does not match": o arquivo foi criado como <code>player.cs</code>. No C#, o nome do arquivo precisa ser igual ao da classe.</p>
+          </div>
+
+          <div class="etapa etapa-sua-vez">
+            <div class="etapa-label">Sua vez</div>
+            <p>Use a linha de teste para responder, rodando o jogo a cada mudança:</p>
+            <ol>
+              <li>Qual valor faz o personagem ir para a <strong>esquerda</strong> a 1 m/s?</li>
+              <li>E para <strong>cima</strong>, devagar? (Mude o <code>Y</code> em vez do <code>X</code>.)</li>
+              <li>Tente <code>_velocity.Z = 3;</code>. O que acontece, e por quê? (Lembre do ciclo 1.)</li>
+            </ol>
+            <p>No fim, <strong>apague as linhas de teste</strong>: o laço deve ficar igual ao da demonstração.</p>
+          </div>
+
+          <div class="etapa etapa-checkpoint">
+            <div class="etapa-label">Checkpoint</div>
+            <p>O projeto compila sem erros e, com <kbd>F5</kbd>, o personagem volta a ficar <strong>parado no ar</strong>, como no fim do ciclo 1. Respostas: <code>-1</code> no X; um valor positivo no Y; com Z, nada se move, porque a trava do Z descarta esse movimento.</p>
+            <a class="recuperacao" href="https://github.com/pereiratf/godot-tutorial-starter/archive/refs/tags/aula-2.1-c2.zip">⤓ Travou? Baixe o projeto como deve estar agora (aula-2.1-c2)</a>
+          </div>
+        </section>
+
+        <!-- ───────────── Ciclo 3 ───────────── -->
+        <section class="ciclo" id="aula-2.1-ciclo-3">
+          <div class="ciclo-header">
+            <span class="ciclo-num"><a href="#aula-2.1-ciclo-3">Ciclo 3</a></span>
+            <span class="ciclo-titulo">A gravidade</span>
+            <span class="ciclo-tempo">~25 min</span>
+          </div>
+
+          <div class="etapa etapa-conceito">
+            <div class="etapa-label">Conceito</div>
+            <p>O <code>CharacterBody3D</code> não cai sozinho: a gravidade é uma linha de código. Gravidade é uma <strong>aceleração</strong>: a cada segundo no ar, a velocidade para baixo aumenta um tanto. Como o <code>_PhysicsProcess</code> roda em pedaços pequenos de tempo, cada quadro soma só uma fração:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-filename">a ideia, em uma linha</span>
+                <span class="code-lang">C#</span>
+              </div>
+              <pre><code class="language-csharp">_velocity.Y -= Gravity * (float)delta;   // menos: no 3D, para baixo é Y negativo</code></pre>
             </div>
+            <ul>
+              <li><code>delta</code> é o tempo desde o quadro anterior, em segundos (cerca de 0,0167 a 60 quadros por segundo). Multiplicar por ele faz a queda ter a mesma velocidade em qualquer computador.</li>
+              <li>A gravidade só se aplica <strong>no ar</strong>. O <a href="https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html#class-characterbody3d-method-is-on-floor" target="_blank" rel="noopener" class="doc-link"><code>IsOnFloor()</code></a> diz se o corpo terminou o último <code>MoveAndSlide()</code> apoiado no chão.</li>
+              <li>A gravidade da Terra é 9,8 m/s². Jogos de plataforma costumam usar o dobro ou mais, para o pulo parecer firme e não flutuante. Aqui usamos <strong>20</strong>.</li>
+            </ul>
           </div>
-        </div>
 
-        <div class="code-block">
-          <div class="code-header">
-            <span class="code-filename">Player.cs</span>
-            <span class="code-lang">C#</span>
-          </div>
-          <pre><span class="kw">using</span> Godot;
+          <div class="etapa etapa-demo">
+            <div class="etapa-label">Demonstração</div>
+            <p>Acrescente a propriedade <code>Gravity</code> e as linhas da gravidade no lugar do comentário do laço:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-filename">Scenes/Player/Player.cs</span>
+                <span class="code-lang">C#</span>
+              </div>
+              <pre><code class="language-csharp">using Godot;
 
-<span class="kw">public partial class</span> <span class="tp">Player</span> : <span class="tp">CharacterBody2D</span>
+public partial class Player : CharacterBody3D
 {
-    [<span class="at">Export</span>] <span class="kw">public float</span> Gravity = <span class="nm">980f</span>;
+    [Export] public float Gravity = 20f; // metros/segundo²; no 3D o Y aponta para CIMA
 
-    <span class="kw">private</span> <span class="tp">Vector2</span> _velocity;
+    private Vector3 _velocity;
 
-    <span class="kw">public override void</span> <span class="fn">_PhysicsProcess</span>(<span class="kw">double</span> delta)
+    public override void _PhysicsProcess(double delta)
     {
-        _velocity = Velocity;
+        _velocity = Velocity;  // relê o estado que o MoveAndSlide resolveu
 
-        <span class="kw">if</span> (!<span class="fn">IsOnFloor</span>())
-            _velocity.Y += Gravity * (<span class="kw">float</span>)delta;
+        // Gravidade só no ar: puxa o Y para baixo (negativo)
+        if (!IsOnFloor())
+            _velocity.Y -= Gravity * (float)delta;
 
-        Velocity = _velocity;
-        <span class="fn">MoveAndSlide</span>();
+        Velocity = _velocity;  // grava de volta
+        MoveAndSlide();        // move o corpo e resolve as colisões
     }
-}</pre>
-        </div>
+}</code></pre>
+            </div>
+            <p>Rode com <kbd>F5</kbd>: o personagem cai e para em cima do chão. Depois, com o jogo fechado, selecione o <code>Player</code> no <code>mapa_1</code> e mude <strong>Gravity</strong> no Inspector (tente 5 e 60). Graças ao <code>[Export]</code>, o valor muda sem mexer no código.</p>
+          </div>
 
-        <p>O personagem deve cair e parar exatamente no chão. Experimente mudar o valor de <code>Gravity</code> no Inspector (sem recompilar) e pressione F5 novamente para ver a diferença no feel.</p>
+          <div class="nota-professor">
+            <p><strong>Erro de propósito:</strong> escreva primeiro <code>_velocity.Y += ...</code> (com mais) e rode. O boneco sobe e some pelo alto da tela. É o hábito do 2D, onde Y cresce para baixo. Deixe a turma achar o sinal errado.</p>
+            <p><strong>Pergunta:</strong> "o que acontece se tirarmos o <code>if (!IsOnFloor())</code>?". Resposta: quase nada, porque o <code>MoveAndSlide()</code> zera o Y toda vez que o corpo encosta no chão. O <code>if</code> deixa a regra escrita no código ("gravidade só no ar") e não soma velocidade à toa.</p>
+          </div>
 
-        <div class="callout tip">
-          <div class="callout-label">O que observar</div>
-          <p>Com <code>Gravity = 980</code> o personagem cai em velocidade realista (~1 segundo para 490px). Valores maiores como <code>2000</code> dão um feel mais "arcade" — mais peso, queda rápida. Muitos jogos de plataforma usam gravidade 2–3× a real propositalmente.</p>
-        </div>
+          <div class="etapa etapa-sua-vez">
+            <div class="etapa-label">Sua vez</div>
+            <p>Numa queda longa, a velocidade cresce sem parar. Muitos jogos limitam a <strong>velocidade máxima de queda</strong>. Implemente isso:</p>
+            <ol>
+              <li>Crie <code>[Export] public float MaxFallSpeed = 15f;</code></li>
+              <li>Logo depois da gravidade, limite <code>_velocity.Y</code> para que nunca fique <strong>abaixo de</strong> <code>-MaxFallSpeed</code>. Use <code>Mathf.Max(a, b)</code> (devolve o maior dos dois) ou <code>Mathf.Min(a, b)</code> (o menor): qual dos dois, e por quê?</li>
+              <li>Para conferir, ponha o <code>Player</code> bem alto (Y = 30) e imprima a velocidade com <code>GD.Print(_velocity.Y);</code>. Ela deve parar de crescer em −15.</li>
+            </ol>
+            <div class="hint-accordion">
+              <button class="hint-toggle" onclick="toggleHint(this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                Ver solução
+              </button>
+              <div class="hint-body">
+                <p><code>_velocity.Y = Mathf.Max(_velocity.Y, -MaxFallSpeed);</code></p>
+                <p>Caindo, o Y é negativo: −20 é "mais rápido" que −15. Entre os dois, <code>Max</code> escolhe o maior, −15. Com <code>Min</code>, o resultado seria sempre −15 ou menos, e o personagem despencaria desde o primeiro quadro.</p>
+                <p>Essa linha é sua: ela não está no ponto de recuperação nem nos códigos das próximas aulas. Pode mantê-la; nada depende dela. Volte o <code>Player</code> para <code>(2, 3, 0)</code> e apague o <code>GD.Print</code>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="etapa etapa-checkpoint">
+            <div class="etapa-label">Checkpoint</div>
+            <p>Com <kbd>F5</kbd>, o personagem cai de <code>(2, 3, 0)</code> e <strong>para em cima do chão</strong>, sem atravessá-lo e sem tremer. A queda de 3 m dura pouco mais de meio segundo.</p>
+            <figure class="resultado">
+              <img src="../assets/img/aula-2.1/queda.webp" width="560" height="458" loading="lazy" alt="O personagem cai de um ponto acima do chão e para sobre os blocos azuis.">
+              <figcaption>A queda, em tempo real (repete em loop).</figcaption>
+            </figure>
+            <a class="recuperacao" href="https://github.com/pereiratf/godot-tutorial-starter/archive/refs/tags/aula-2.1-c3.zip">⤓ Travou? Baixe o projeto como deve estar agora (aula-2.1-c3)</a>
+          </div>
+        </section>
       </div>
 
       <div id="desafio-1" style="display:none">
@@ -383,34 +455,72 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
           <div class="challenge-meta">
-            <strong>Respawn ao cair no vazio</strong>
-            <span>Aula 2.1 · Física</span>
+            <strong>Renascer ao cair no buraco</strong>
+            <span>Aula 2.1 · Extensão · atividade até o próximo encontro</span>
           </div>
           <span class="difficulty-badge diff-medium">Médio</span>
         </div>
         <div class="challenge-body">
-          <p>Em jogos de plataforma, cair num buraco "mata" o personagem e o devolve a um ponto seguro. Você vai implementar esse respawn usando só o que viu nesta aula: posição, velocidade e a noção de eixo Y.</p>
-          <p>A ideia: guardar um <strong>ponto de respawn</strong> e, a cada frame, checar se o personagem caiu longe demais. Atenção ao eixo Y — como ele cresce <em>para baixo</em>, "caiu demais" significa <code>Position.Y</code> <strong>maior</strong> que um limite (não menor, como o instinto da matemática sugere).</p>
-          <p>Para testar agora — antes de termos movimento horizontal — arraste o Player no editor para um ponto <strong>sem chão embaixo</strong> (além da borda do cenário) e rode: ele cai, ultrapassa o limite e reaparece no <code>SpawnPoint</code>, parado.</p>
+          <p>Em jogos de plataforma, cair num buraco devolve o personagem a um ponto seguro. Implemente isso usando só o que viu nesta aula: posição, velocidade e o eixo Y.</p>
+          <p>A fase tem um buraco sem fundo entre X = 24 e X = 30, com duas pedras soltas no meio (X = 26 a 28). Para testar sem saber andar ainda, ponha o <code>Player</code> em <code>(24.5, 3, 0)</code>, em cima do buraco.</p>
           <ul class="objective-list">
-            <li><div class="obj-num">1</div>Declare <code>[Export] Vector2 SpawnPoint = new Vector2(160, 352)</code> e <code>[Export] float FallLimit = 600f</code></li>
-            <li><div class="obj-num">2</div>Após o <code>MoveAndSlide()</code>, cheque se <code>Position.Y &gt; FallLimit</code></li>
-            <li><div class="obj-num">3</div>Se verdadeiro, faça <code>Position = SpawnPoint</code> e <code>Velocity = Vector2.Zero</code></li>
-            <li><div class="obj-num">4</div>Teste: posicione o Player sobre um vazio — ele deve cair, sumir e reaparecer no SpawnPoint</li>
+            <li><div class="obj-num">1</div><span>Guarde a posição inicial do personagem num campo <code>_spawnPoint</code>, no <code>_Ready()</code></span></li>
+            <li><div class="obj-num">2</div><span>Crie <code>[Export] public float FallLimit = -10f;</code></span></li>
+            <li><div class="obj-num">3</div><span>Depois do <code>MoveAndSlide()</code>, se o personagem estiver abaixo do limite, devolva-o ao ponto inicial, <strong>parado</strong></span></li>
           </ul>
+          <div class="callout tip">
+            <div class="callout-label">Critério de aceite</div>
+            <p>Começando em <code>(24.5, 3, 0)</code>, o personagem cai, some por baixo da tela e reaparece no ponto inicial, caindo de novo, sem parar. Começando em <code>(2, 3, 0)</code>, nada muda: ele cai e fica no chão.</p>
+          </div>
           <div class="hint-accordion">
             <button class="hint-toggle" onclick="toggleHint(this)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-              Ver dica
+              Dica 1: a comparação
             </button>
             <div class="hint-body">
-              <p>O sinal da comparação é o que mais confunde: Y cresce para baixo, então quem despencou tem <code>Position.Y</code> <strong>grande</strong>. Use <code>&gt;</code>, não <code>&lt;</code>.</p>
-              <p>Zerar <code>Velocity</code> no respawn evita que o personagem reapareça já "despencando" com a velocidade acumulada da queda.</p>
-              <p><code>if (Position.Y &gt; FallLimit) { Position = SpawnPoint; Velocity = Vector2.Zero; }</code></p>
+              <p>Y cresce para cima, então quem caiu muito tem Y <strong>pequeno</strong> (negativo). A condição é <code>GlobalPosition.Y &lt; FallLimit</code>. <code>GlobalPosition</code> é a posição no mundo; aqui é igual ao <code>Position</code> que você vê no Inspector.</p>
+            </div>
+          </div>
+          <div class="hint-accordion">
+            <button class="hint-toggle" onclick="toggleHint(this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              Dica 2: renascer parado
+            </button>
+            <div class="hint-body">
+              <p>Além de mudar a posição, zere a velocidade com <code>Velocity = Vector3.Zero;</code>. Sem isso, ele reaparece já despencando com a velocidade acumulada na queda.</p>
+            </div>
+          </div>
+          <div class="hint-accordion">
+            <button class="hint-toggle" onclick="toggleHint(this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              Ver solução comentada (depois de tentar)
+            </button>
+            <div class="hint-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-filename">Player.cs (partes novas)</span>
+                  <span class="code-lang">C#</span>
+                </div>
+                <pre><code class="language-csharp">[Export] public float FallLimit = -10f;
+
+private Vector3 _spawnPoint;
+
+public override void _Ready()
+{
+    _spawnPoint = GlobalPosition;  // onde o Player foi colocado no mapa
+}
+
+// no fim do _PhysicsProcess, depois do MoveAndSlide():
+if (GlobalPosition.Y &lt; FallLimit)
+{
+    GlobalPosition = _spawnPoint;
+    Velocity = Vector3.Zero;  // renasce parado
+}</code></pre>
+              </div>
+              <p>A checagem vem depois do <code>MoveAndSlide()</code> porque é ele que muda a posição. No Módulo 04, uma <code>KillZone</code> embaixo dos buracos e as bandeiras de checkpoint substituem este código. Até lá, ele pode ficar.</p>
             </div>
           </div>
         </div>
-
       </div>
 
       <div id="resumo-1" style="display:none">
@@ -418,21 +528,43 @@
         <div class="summary-card">
           <h3>Conceitos desta aula</h3>
           <div class="concepts-grid">
-            <div class="concept-pill"><strong>CharacterBody2D</strong>corpo controlado por código</div>
-            <div class="concept-pill"><strong>MoveAndSlide()</strong>move + resolve colisões</div>
-            <div class="concept-pill"><strong>Velocity</strong>direção e velocidade do body</div>
-            <div class="concept-pill"><strong>IsOnFloor()</strong>estado pós-movimento</div>
-            <div class="concept-pill"><strong>Gravidade manual</strong>Y += G × delta</div>
-            <div class="concept-pill"><strong>StaticBody2D</strong>colisores estáticos</div>
+            <div class="concept-pill"><strong>2.5D</strong>mundo 3D jogado de lado</div>
+            <div class="concept-pill"><strong>Y para cima</strong>cair é Y diminuir</div>
+            <div class="concept-pill"><strong>Axis Lock Z</strong>o jogador fica em Z = 0</div>
+            <div class="concept-pill"><strong>CharacterBody3D</strong>corpo movido pelo código</div>
+            <div class="concept-pill"><strong>MoveAndSlide()</strong>move e resolve colisões</div>
+            <div class="concept-pill"><strong>Gravidade</strong>Y −= G × delta, só no ar</div>
           </div>
         </div>
 
         <h3 style="margin-top: 1.5rem;">Perguntas de verificação</h3>
+        <details class="pergunta">
+          <summary>Por que o jogador é um <code>CharacterBody3D</code>, e não um <code>RigidBody3D</code>?</summary>
+          <div><p>Com <code>RigidBody3D</code>, a física decide o movimento a partir de forças, e o pulo fica difícil de controlar com precisão. O <code>CharacterBody3D</code> deixa o código decidir a velocidade a cada quadro, ao custo de escrever a gravidade à mão.</p></div>
+        </details>
+        <details class="pergunta">
+          <summary>Por que a gravidade usa <code>-=</code> e não <code>+=</code>?</summary>
+          <div><p>No 3D do Godot, o Y aponta para cima. Cair é a velocidade Y ficar cada vez mais negativa.</p></div>
+        </details>
+        <details class="pergunta">
+          <summary>Por que multiplicar a gravidade por <code>delta</code>?</summary>
+          <div><p>A gravidade é dada por segundo (m/s²), mas o código roda em pedaços de ~1/60 s. Multiplicar por <code>delta</code> soma só a parte daquele pedaço, e a queda fica igual em qualquer computador.</p></div>
+        </details>
+        <details class="pergunta">
+          <summary>O que acontece se você esquecer o <code>Velocity = _velocity;</code>?</summary>
+          <div><p>Nada se move: o <code>MoveAndSlide()</code> lê a propriedade <code>Velocity</code>, e a variável <code>_velocity</code> é só uma cópia de trabalho.</p></div>
+        </details>
+        <details class="pergunta">
+          <summary>Se o personagem tentar andar em Z, o que acontece?</summary>
+          <div><p>Nada: a opção <strong>Axis Lock → Linear Z</strong> descarta o movimento nesse eixo, e o jogador continua no plano Z = 0.</p></div>
+        </details>
+
+        <h3 style="margin-top: 1.5rem;">Erros comuns</h3>
         <ul class="checklist">
-          <li>Por que usar <code>CharacterBody2D</code> em vez de <code>RigidBody2D</code> para o player?</li>
-          <li>O que acontece se você chamar <code>IsOnFloor()</code> antes de <code>MoveAndSlide()</code>?</li>
-          <li>Por que multiplicar a gravidade por <code>delta</code>?</li>
-          <li>Em que direção Y você precisa aplicar força para um pulo?</li>
+          <li><span><strong>O personagem sobe em vez de cair:</strong> sinal trocado na gravidade (<code>+=</code> no lugar de <code>-=</code>).</span></li>
+          <li><span><strong>Erro de build sobre o nome da classe:</strong> o arquivo se chama <code>player.cs</code>, mas a classe é <code>Player</code>. Renomeie o arquivo com P maiúsculo.</span></li>
+          <li><span><strong>O script veio cheio de código pronto:</strong> o "Modelo" (Template) estava marcado ao anexar o script. Apague tudo e escreva o laço da aula.</span></li>
+          <li><span><strong>Mudei Gravity no código e nada aconteceu:</strong> o valor salvo no Inspector tem prioridade sobre o valor inicial do código. Mude no Inspector, ou clique no ícone de "reverter" ao lado da propriedade.</span></li>
         </ul>
       </div>
 
@@ -441,7 +573,6 @@
         <button class="nav-btn" onclick="goLesson(2)">Próxima aula →</button>
       </div>
     </div>
-
     <!-- ======================== AULA 2.2 ======================== -->
     <div class="lesson-content" id="lesson-2">
       <div class="lesson-header">
