@@ -1,6 +1,6 @@
 # Plano de migração — Curso v2 (Godot 4.8 · KayKit · aulas em ciclos)
 
-> Status: **aprovado em 14/12/2026** · fase F0 (spikes) concluída no mesmo dia, ver 6.1.1 · **F1 concluída** (projeto base v2 na branch `v2` do starter, CSS/JS compartilhados na branch `v2` daqui; A4 e A7 terminam na F2/F4) · criado em 14/12/2026 · **sem data fixa**: o curso é montado e testado primeiro, depois submetido à universidade para aprovação e encaixe no calendário
+> Status: **aprovado em 14/12/2026** · fase F0 (spikes) concluída no mesmo dia, ver 6.1.1 · **F1 concluída** (projeto base v2 na branch `v2` do starter, CSS/JS compartilhados na branch `v2` daqui; A4 e A7 terminam na F2/F4) · **F2 concluída** (gabarito com 1 tag por ciclo + testes por tag, ver 6.2.1) · criado em 14/12/2026 · **sem data fixa**: o curso é montado e testado primeiro, depois submetido à universidade para aprovação e encaixe no calendário
 > Nada de código antes de fechar a seção 10 (decisões pendentes) e rodar os spikes da seção 6.1.
 
 ---
@@ -158,7 +158,7 @@ Não depender só da cor: perigo também tem **forma** (pontas), e coletáveis *
 - [x] **A1** Personagem: manequim (D1). Paleta: seção 3.3 (D4).
 - [x] **A2** Importar `Mannequin_Medium` + Rig_Medium como `AnimationLibrary` (validar no S3 se o root motion está desligado e se os loops vêm marcados). *Feito: `manequim.res` gerado por `tools/gerar_base.gd`.*
 - [x] **A3** Montar a cena-fonte da MeshLibrary (peça + `StaticBody3D` + caixa) e exportar `terreno.meshlib`. *Feito: `terreno_fonte.tscn` + `terreno.meshlib` (sem miniaturas: geradas headless).*
-- [ ] **A4** *(parcial: 19 cenas visuais em `Scenes/Props/` com pivô na base; faltam as cenas nomeadas por função, que nascem junto do gabarito na F2)* Fazer as cenas prontas: `diamante.tscn`, `coracao.tscn`, `espinhos.tscn`, `checkpoint.tscn`, `mola.tscn`, `plataforma_movel.tscn`, `chegada.tscn` (sem script: os alunos escrevem os scripts, como hoje).
+- [x] **A4** *(feito: as cenas ganham colisão e script ao longo do gabarito — diamante, espinhos_chao, bandeira, mola, plataforma_movel, chegada)* Fazer as cenas prontas: `diamante.tscn`, `coracao.tscn`, `espinhos.tscn`, `checkpoint.tscn`, `mola.tscn`, `plataforma_movel.tscn`, `chegada.tscn` (sem script: os alunos escrevem os scripts, como hoje).
 - [x] **A5** Montar a fase `mapa_1` em GridMap (plano X/Y em Z=0) + cenário de fundo + luz/ambiente. *Feito: 3 buracos, 3 plataformas, torres de fundo com neblina de profundidade; `tools/verificar_base.gd` 14/14.*
 - [x] **A6** Gerar os ícones 2D para o HUD (coração, diamante). *Feito: `Assets/UI/icone_*.png` 128 px, fundo transparente, por `tools/gerar_icones.gd`. Coração amarelo (é o mesmo objeto do coletável de vida). O ícone do app fica para a Aula 5.3.*
 - [ ] **A7** *(README do starter feito; o index e as aulas trocam os créditos na F4)* Créditos: CC0 não exige, mas citar "Kay Lousberg, kaylousberg.com" no README e no index. Remover as referências ao Sunny Land/Ansimuz.
@@ -307,6 +307,41 @@ Projeto descartável em `C:\GitHub\TutorialGodot\spikes-v2` (testes sem editor: 
 - Construir o jogo **inteiro** seguindo as aulas ao pé da letra, com **tag git por aula/ciclo** (`aula-2.1-inicio`, `aula-2.1-ciclo-2`, `aula-2.1-fim`...).
 - Ele vira, ao mesmo tempo, o teste das aulas, a fonte dos trechos de código e os pontos de recuperação (5.2-3).
 - O **projeto base v2** que o aluno baixa = a tag de início do Módulo 02 (cenas prontas, sem scripts, como hoje).
+
+#### 6.2.1 Gabarito construído (F2, 14/12/2026)
+Branch `gabarito` do repositório starter, em cima da `v2` (tudo local, nada publicado). Um commit por ciclo, com tag `aula-X.Y-cN`; cada aula tem também `aula-X.Y-inicio` e `aula-X.Y-fim`; `curso-1-fim` = jogo completo. O ciclo **é** o ponto de recuperação, então este mapa vira o esqueleto dos ciclos na F3/F4:
+
+| Aula | Ciclos com código (tag `-cN`) |
+|---|---|
+| 2.1 Física | c1 script + laço `_velocity`/`MoveAndSlide` · c2 gravidade (Y para cima), Player solto no ar |
+| 2.2 Input | c1 ações `move_left/right` + movimento em X · c2 ação `jump` + pulo do chão |
+| 2.3 Personagem | c1 girar o modelo (±90° em Y, no lugar do FlipH) · c2 animação por estado (idle/run/jump/fall) + blend 0,15 s |
+| 3.1 Mundo | c1 pintar no GridMap (escadinha com bloco decorado) |
+| 3.2 Câmera | c1 `CameraFollow` com Lerp no `_PhysicsProcess` · c2 limites (Clamp) |
+| 3.3 Luz e profundidade | c1 pilares a meia distância (Z negativo) |
+| 4.1 Coletáveis | c1 diamante vira `Area3D` e gira · c2 `body_entered` + grupo `player` + `QueueFree` · c3 instâncias pela fase |
+| 4.2 Perigos e checkpoint | c1 espinhos → `TakeDamage` → `Respawn` · c2 invencibilidade (Timer) + `hurt` + piscar · c3 bandeira de checkpoint + `KillZone` |
+| 4.3 Plataformas que agem | c1 mola → `Bounce(força)` · c2 plataforma móvel `AnimatableBody3D` + `AnimationPlayer` (sem código) |
+| 5.1 HUD | c1 `GameManager` (autoload, signals) · c2 HUD com ícones, nomes únicos (`%`) |
+| 5.2 Game loop | c1 sem vidas → `death` + `async/await` → tela de fim + `Reset` · c2 chegada → `victory` → vitória (mesma `EndScreen`) |
+| 5.3 Export | c1 preset Windows (sem `tools/`) + `build/` no `.gitignore` |
+| 6.1 Menus | c1 menu principal como cena inicial · c2 pausa (Esc, `process_mode` Always) |
+| 6.2 Opções | c1 tela de opções que salva `user://settings.cfg` · c2 autoload `Settings` que carrega |
+| 6.3 Polimento | c1 `SceneTransition` (fade) em todas as trocas · c2 `RemapButton` |
+
+**Testes (6.3 deste plano, já implementados):** `tools/testes/comportamento.gd` (24 testes que se autodetectam: em cada tag, o que ainda não existe é "pulado") e `tools/testes/rodar.ps1` (worktree por tag → `dotnet build` → import → testes; falha também com qualquer `ERROR` no console). Resultado: **todos os 30 commits distintos passam**. Capturas: `captura.gd` (fase) e `captura_telas.gd` (menus). Exportação do jogo completo conferida (193 arquivos, 184 MB, abre sem erros).
+
+**Decisões e achados (viram conteúdo das aulas):**
+- **Física calibrada:** velocidade 5, pulo 11,5 (≈3,3 m), gravidade 20, mola 18 (≈8 m). A fase do projeto base foi ajustada para isso (vão de 6 com pedras, patamar em x=37, plataformas em (20,2) e (52,5;6), vão de 7 só com a plataforma móvel) e dois testes de *level design* travam essas distâncias.
+- **Nomes:** classes C# em inglês (como na v1: `Player`, `Diamond`, `GameManager`), cenas e nodes em português (`mapa_1`, `Diamantes`, `Bandeira1`).
+- **Erros de propósito para as demonstrações** (todos aconteceram de verdade na construção):
+  - export de node (`[Export] Node3D Target`) sem atribuir no Inspector → `NullReferenceException` a cada quadro (3.2);
+  - animar a **raiz** da plataforma móvel faz todas as instâncias irem para o mesmo lugar → por isso o `Corpo` animado fica dentro de um `Node3D` (4.3);
+  - `KillZone` que só chama `TakeDamage`: invencível, o jogador cai para sempre → precisa do `Respawn` sempre (4.2);
+  - HUD que não se desinscreve do autoload no `_ExitTree` → erro ao trocar de cena (5.1);
+  - `async void` que troca de cena depois do `await` sem conferir `IsInsideTree()` (5.2).
+- **Espinhos de chão:** o modelo é um bloco; ganhou base sólida (`StaticBody3D`) e a área de dano só nas pontas, senão o jogador atravessa o bloco.
+- **Plataforma móvel por AnimationPlayer** carrega o jogador com desvio de ~0,03 m (o script do S8 dava 0); aceitável e evita código na 4.3.
 
 ### 6.3 Testes automatizados
 - **Compilação** de cada tag (`dotnet build`): garante que todo ponto de recuperação compila.
