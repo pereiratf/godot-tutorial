@@ -342,10 +342,10 @@ code { font-family: var(--font-mono); font-size: 13px; background: var(--code-bg
 .loop-desc { color: var(--text-secondary); }
 
 @media (max-width: 900px) {
-  .shell { grid-template-columns: 1fr; }
+  .shell { grid-template-columns: minmax(0, 1fr); } /* minmax(0): um bloco de código largo não alarga a página */
   aside { position: static; height: auto; }
   main { padding: 2rem 1.5rem; }
-  .compare-grid, .concepts-grid { grid-template-columns: 1fr; }
+  .compare-grid, .concepts-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
 /* Mockup do editor e caixa de restrição (Módulo 01) */
@@ -477,3 +477,13 @@ details.pergunta > div p:last-child { margin-bottom: 0; }
 .selo-etapa { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0; text-transform: none; white-space: nowrap; }
 .selo-obrigatorio { background: var(--accent); color: #fff; }
 .selo-recomendado { color: var(--text-secondary); border: 1px dashed var(--text-secondary); }
+
+/* Celular: nada passa da largura da tela */
+@media (max-width: 640px) {
+  main { padding: 1.5rem 1rem; }
+  code { overflow-wrap: anywhere; }
+  pre code { overflow-wrap: normal; }
+  .loop-step { flex-wrap: wrap; }
+  .abertura { grid-template-columns: minmax(0, 1fr); }
+  .resultado img { height: auto; }
+}
