@@ -19,6 +19,8 @@
 - **Curso 2, depois:** a terceira dimensão (girar o mapa), inimigos e técnicas avançadas. **Exige o Curso 1.**
 - **O material serve para estudar sozinho** (seção 5.4). Quem estudou o Curso 1 por conta própria pode se inscrever direto no Curso 2, depois de passar pela autoavaliação de entrada.
 
+**Reposicionamento (15/12, vale sobre o que estiver diferente neste plano):** este material é a **Trilha Godot**, preparação à parte. O curso presencial, de 40 h em 8 encontros, ensina **UX e design universal em jogos** e parte do protótipo pronto (`curso-1-fim`), apresentado no primeiro encontro. As mecânicas 3D (destravar o Z, girar o mundo) entram nele como alívio de conteúdo. Ficam a rever: o ritmo presencial da seção 5.3, os 9–10 encontros da D11 e o escopo do Curso 2. A distribuição das 40 h está em proposta, no Notion (Briefing).
+
 **Ideia central da arquitetura:** usar **nodes 3D desde o início** (`CharacterBody3D`, `GridMap`, `Camera3D`...), com o eixo **Z travado em 0**. Para o aluno, o jogo é 2D: ele só mexe em X e Y. No Curso 2, "destravar o Z e girar o mapa" vira uma consequência natural, e não uma reescrita. Pré-renderizar os modelos como sprites 2D impediria a rotação do mapa, por isso fica descartado.
 
 **Bônus pedagógico:** em 3D o **Y cresce para cima**. A explicação atual de que "no 2D do Godot o Y cresce para baixo", que sempre confunde, desaparece. Gravidade negativa e pulo positivo batem com a física da escola.
@@ -452,6 +454,7 @@ Total até a submissão: **~13 semanas de trabalho**. A primeira publicação do
 | ~~D11~~ | Datas | ✅ **Decidido (14/12):** sem data. Montar e testar primeiro, depois submeter à universidade. A proposta deve pedir **9–10 encontros** de 14h–18h (seção 5.3). A solicitação à TI sai depois da aprovação (fase F6) |
 | ~~D12~~ | Congelamento dos laboratórios | ✅ **Decidido (14/12):** alunos guardam os projetos no GitHub ou em outra nuvem. O Git virou software obrigatório e ganhou uma aula |
 | ~~D13~~ | Escopo | ✅ **Decidido (14/12):** Curso 1 (Módulos 01–06) primeiro. Curso 2 (girar o mapa, inimigos e técnicas avançadas) depois, com o Curso 1 como pré-requisito. Material próprio para estudo autônomo |
+| ~~D15~~ | Papel deste material | ✅ **Decidido (15/12):** Trilha Godot, à parte das 40 h. O curso é de UX e design universal sobre o protótipo pronto (seção 0). Em aberto: preparo mínimo obrigatório ou recomendado |
 | ~~D9~~ | Realce de sintaxe | ✅ **Decidido (14/12):** automático (highlight.js) |
 | ~~D14~~ | Tamanho do personagem | ✅ **Decidido (14/12):** manequim a **60%** (≈ 1,3 m, pouco mais de 1 bloco), com a câmera a ~18 m. A fase é desenhada em blocos inteiros (degrau de 1, buraco de 2, pulo de ~3). Captura: `spikes-v2/capturas/tamanho_60pct_1.3m_camera_perto.png` |
 | ~~D10~~ | Inimigos no Curso 1? | ✅ **Decidido (14/12):** não. O Módulo 04 vira "Coletáveis e obstáculos" (espinhos, checkpoint, mola, plataforma móvel). Inimigos vão para o Curso 2 |
