@@ -373,6 +373,26 @@
     color: var(--text-muted);
   }
 
+  /* ── Pré-curso x curso ── */
+  .etapa-bloco { border: 1px solid var(--border); border-top: 5px solid; border-radius: 12px; background: var(--surface); padding: 1.75rem; margin-bottom: 1.75rem; }
+  .etapa-pre { border-top-color: var(--accent); }
+  .etapa-curso { border-top-color: var(--blue); }
+  .etapa-selo { display: inline-block; font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 20px; color: #fff; }
+  .etapa-pre .etapa-selo { background: var(--accent); }
+  .etapa-curso .etapa-selo { background: var(--blue); }
+  .etapa-topo h2 { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.2; margin: 0.75rem 0 0.4rem; }
+  .etapa-topo p { font-size: 15px; color: var(--text-secondary); max-width: 62ch; }
+  .etapa-topo p strong { color: var(--text-primary); font-weight: 500; }
+  .etapa-topo .etapa-aviso { font-size: 13px; margin-top: 0.5rem; }
+  .grupo-titulo { font-size: 16px; font-weight: 500; margin: 1.75rem 0 0.75rem; }
+  .grupo-titulo span { font-size: 13px; font-weight: 400; color: var(--text-secondary); margin-left: 6px; }
+  .status-obrigatorio { background: var(--accent); color: #fff; }
+  .status-recomendado { background: var(--surface); color: var(--text-secondary); border: 1px dashed var(--text-secondary); }
+  .encontros { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 1.5rem; }
+  .encontros li { background: var(--blue-light); border-radius: 8px; padding: 0.9rem 1rem; font-size: 13px; line-height: 1.5; color: var(--text-secondary); display: flex; flex-direction: column; gap: 2px; }
+  .encontros strong { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+  .encontro-num { font-family: var(--font-mono); font-size: 11px; color: var(--blue); }
+
   @media (max-width: 640px) {
     .topbar { padding: 0 1.25rem; }
     .hero { padding: 3rem 1.25rem 2.5rem; }
@@ -406,7 +426,7 @@
   </div>
   <h1>Programando um jogo de<br><em>plataforma</em> do zero</h1>
   <p class="hero-sub">
-    Material para quem já programa mas nunca usou uma game engine. Seis módulos do ambiente e conceitos fundamentais até um jogo completo — com movimento, inimigos, coletáveis, HUD, menus e save.
+    Pré-curso para quem já programa, mas nunca usou uma game engine. Os dois primeiros módulos preparam você para o curso de jogos digitais acessíveis. Os outros quatro vão até um jogo completo.
   </p>
   <div class="hero-actions">
     <a href="aulas/modulo-01.html" class="btn-primary">
@@ -414,7 +434,7 @@
       Começar pelo Módulo 01
     </a>
     <a href="#modulos" class="btn-secondary">
-      Ver todos os módulos
+      Ver pré-curso e curso
     </a>
     <a href="https://github.com/pereiratf/godot-tutorial-starter/releases/latest" class="btn-secondary">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -427,87 +447,113 @@
 
 <!-- Modules -->
 <section class="modules-section" id="modulos">
-  <div class="section-label">Módulos do curso</div>
-  <div class="modules-grid">
+  <div class="section-label">Como o percurso funciona</div>
 
-    <a href="aulas/modulo-01.html" class="module-card available">
-      <div class="module-num">
-        <span>01</span>
-        <span class="module-status status-available">Disponível</span>
-      </div>
-      <div class="module-title">Como a engine pensa</div>
-      <div class="module-sub">Nodes, cenas, scripts e signals</div>
-      <div class="module-footer">
-        <span class="module-lessons">3 aulas</span>
-        <span class="module-arrow">→</span>
-      </div>
-    </a>
+  <div class="etapa-bloco etapa-pre" id="pre-curso">
+    <div class="etapa-topo">
+      <span class="etapa-selo">Antes do curso</span>
+      <h2>Pré-curso: Trilha Godot</h2>
+      <p>Você estuda por conta própria, no seu ritmo. Estes módulos <strong>não são dados em aula</strong>.</p>
+    </div>
 
-    <a href="aulas/modulo-02.html" class="module-card available">
-      <div class="module-num">
-        <span>02</span>
-        <span class="module-status status-available">Disponível</span>
-      </div>
-      <div class="module-title">Personagem jogável</div>
-      <div class="module-sub">CharacterBody2D, física e input</div>
-      <div class="module-footer">
-        <span class="module-lessons">3 aulas</span>
-        <span class="module-arrow">→</span>
-      </div>
-    </a>
+    <h3 class="grupo-titulo">Obrigatório <span>faça antes do primeiro encontro</span></h3>
+    <div class="modules-grid">
+      <a href="aulas/modulo-01.html" class="module-card available">
+        <div class="module-num">
+          <span>01</span>
+          <span class="module-status status-obrigatorio">Obrigatório</span>
+        </div>
+        <div class="module-title">Como a engine pensa</div>
+        <div class="module-sub">Nodes, cenas, scripts e signals</div>
+        <div class="module-footer">
+          <span class="module-lessons">3 aulas</span>
+          <span class="module-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+      <a href="aulas/modulo-02.html" class="module-card available">
+        <div class="module-num">
+          <span>02</span>
+          <span class="module-status status-obrigatorio">Obrigatório</span>
+        </div>
+        <div class="module-title">Personagem jogável</div>
+        <div class="module-sub">CharacterBody3D, física e input</div>
+        <div class="module-footer">
+          <span class="module-lessons">3 aulas</span>
+          <span class="module-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </div>
 
-    <a href="aulas/modulo-03.html" class="module-card available">
-      <div class="module-num">
-        <span>03</span>
-        <span class="module-status status-available">Disponível</span>
-      </div>
-      <div class="module-title">Mundo e câmera</div>
-      <div class="module-sub">TileMapLayer, colisões, câmera 2D e parallax</div>
-      <div class="module-footer">
-        <span class="module-lessons">3 aulas</span>
-        <span class="module-arrow">→</span>
-      </div>
-    </a>
+    <h3 class="grupo-titulo">Recomendado <span>aprofunda, mas não é exigido: você recebe o jogo pronto</span></h3>
+    <div class="modules-grid">
+      <a href="aulas/modulo-03.html" class="module-card available">
+        <div class="module-num">
+          <span>03</span>
+          <span class="module-status status-recomendado">Recomendado</span>
+        </div>
+        <div class="module-title">Mundo e câmera</div>
+        <div class="module-sub">TileMapLayer, colisões, câmera 2D e parallax</div>
+        <div class="module-footer">
+          <span class="module-lessons">3 aulas</span>
+          <span class="module-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+      <a href="aulas/modulo-04.html" class="module-card available">
+        <div class="module-num">
+          <span>04</span>
+          <span class="module-status status-recomendado">Recomendado</span>
+        </div>
+        <div class="module-title">Inimigos e coletáveis</div>
+        <div class="module-sub">Instâncias, AI simples e Areas</div>
+        <div class="module-footer">
+          <span class="module-lessons">3 aulas</span>
+          <span class="module-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+      <a href="aulas/modulo-05.html" class="module-card available">
+        <div class="module-num">
+          <span>05</span>
+          <span class="module-status status-recomendado">Recomendado</span>
+        </div>
+        <div class="module-title">HUD, game loop e exportação</div>
+        <div class="module-sub">UI, transições de cenas e build</div>
+        <div class="module-footer">
+          <span class="module-lessons">3 aulas</span>
+          <span class="module-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+      <a href="aulas/modulo-06.html" class="module-card available">
+        <div class="module-num">
+          <span>06</span>
+          <span class="module-status status-recomendado">Recomendado</span>
+        </div>
+        <div class="module-title">Experiência do jogador</div>
+        <div class="module-sub">Menus, pause, opções, save e transições</div>
+        <div class="module-footer">
+          <span class="module-lessons">3 aulas</span>
+          <span class="module-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </div>
+  </div>
 
-    <a href="aulas/modulo-04.html" class="module-card available">
-      <div class="module-num">
-        <span>04</span>
-        <span class="module-status status-available">Disponível</span>
-      </div>
-      <div class="module-title">Inimigos e coletáveis</div>
-      <div class="module-sub">Instâncias, AI simples e Areas</div>
-      <div class="module-footer">
-        <span class="module-lessons">3 aulas</span>
-        <span class="module-arrow">→</span>
-      </div>
-    </a>
-
-    <a href="aulas/modulo-05.html" class="module-card available">
-      <div class="module-num">
-        <span>05</span>
-        <span class="module-status status-available">Disponível</span>
-      </div>
-      <div class="module-title">HUD, game loop e exportação</div>
-      <div class="module-sub">UI, transições de cenas e build</div>
-      <div class="module-footer">
-        <span class="module-lessons">3 aulas</span>
-        <span class="module-arrow">→</span>
-      </div>
-    </a>
-
-    <a href="aulas/modulo-06.html" class="module-card available">
-      <div class="module-num">
-        <span>06</span>
-        <span class="module-status status-available">Disponível</span>
-      </div>
-      <div class="module-title">Experiência do jogador</div>
-      <div class="module-sub">Menus, pause, opções, save e transições</div>
-      <div class="module-footer">
-        <span class="module-lessons">3 aulas</span>
-        <span class="module-arrow">→</span>
-      </div>
-    </a>
-
+  <div class="etapa-bloco etapa-curso" id="curso">
+    <div class="etapa-topo">
+      <span class="etapa-selo">Durante o curso</span>
+      <h2>Curso: jogos digitais acessíveis</h2>
+      <p>São 40 horas em 8 encontros sobre <strong>experiência do usuário e design universal</strong>. Todos partem do mesmo protótipo, um jogo de plataforma já pronto, e o tornam mais acessível. O projeto é em equipe: os papéis podem ser divididos, mas todos aprendem e praticam tudo.</p>
+      <p class="etapa-aviso">Programa em preparação: os temas ainda podem mudar.</p>
+    </div>
+    <ol class="encontros">
+      <li><span class="encontro-num">Encontro 1</span><strong>O jogo e quem joga</strong><span>O protótipo, o que é um jogo e UX</span></li>
+      <li><span class="encontro-num">Encontro 2</span><strong>Acessibilidade</strong><span>Desenho universal e auditoria do protótipo</span></li>
+      <li><span class="encontro-num">Encontro 3</span><strong>Produção de jogos</strong><span>Processo e GDD · pausa 3D: a profundidade</span></li>
+      <li><span class="encontro-num">Encontro 4</span><strong>Ver</strong><span>Contraste, cor, interface e movimento</span></li>
+      <li><span class="encontro-num">Encontro 5</span><strong>Agir</strong><span>Teclas, controle e modo assistido</span></li>
+      <li><span class="encontro-num">Encontro 6</span><strong>Ouvir e entender</strong><span>Sons, legendas e instruções · pausa 3D: girar o mundo</span></li>
+      <li><span class="encontro-num">Encontro 7</span><strong>Testar com pessoas</strong><span>Observar, priorizar e corrigir</span></li>
+      <li><span class="encontro-num">Encontro 8</span><strong>Socialização</strong><span>Ajustes finais e apresentação</span></li>
+    </ol>
   </div>
 </section>
 

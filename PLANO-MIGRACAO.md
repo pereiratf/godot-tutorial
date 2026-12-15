@@ -454,7 +454,8 @@ Total até a submissão: **~13 semanas de trabalho**. A primeira publicação do
 | ~~D11~~ | Datas | ✅ **Decidido (14/12):** sem data. Montar e testar primeiro, depois submeter à universidade. A proposta deve pedir **9–10 encontros** de 14h–18h (seção 5.3). A solicitação à TI sai depois da aprovação (fase F6) |
 | ~~D12~~ | Congelamento dos laboratórios | ✅ **Decidido (14/12):** alunos guardam os projetos no GitHub ou em outra nuvem. O Git virou software obrigatório e ganhou uma aula |
 | ~~D13~~ | Escopo | ✅ **Decidido (14/12):** Curso 1 (Módulos 01–06) primeiro. Curso 2 (girar o mapa, inimigos e técnicas avançadas) depois, com o Curso 1 como pré-requisito. Material próprio para estudo autônomo |
-| ~~D15~~ | Papel deste material | ✅ **Decidido (15/12):** Trilha Godot, à parte das 40 h. O curso é de UX e design universal sobre o protótipo pronto (seção 0). Em aberto: preparo mínimo obrigatório ou recomendado |
+| ~~D15~~ | Papel deste material | ✅ **Decidido (15/12):** Trilha Godot, à parte das 40 h. O curso é de UX e design universal sobre o protótipo pronto (seção 0). **Módulos 01 e 02 obrigatórios** antes do curso; 03 a 06 recomendados. O site destaca os dois grupos e os 8 encontros |
+| ~~D16~~ | Papéis nas equipes | ✅ **Decidido (15/12):** a equipe pode dividir as responsabilidades no projeto, mas todos aprendem e praticam tudo |
 | ~~D9~~ | Realce de sintaxe | ✅ **Decidido (14/12):** automático (highlight.js) |
 | ~~D14~~ | Tamanho do personagem | ✅ **Decidido (14/12):** manequim a **60%** (≈ 1,3 m, pouco mais de 1 bloco), com a câmera a ~18 m. A fase é desenhada em blocos inteiros (degrau de 1, buraco de 2, pulo de ~3). Captura: `spikes-v2/capturas/tamanho_60pct_1.3m_camera_perto.png` |
 | ~~D10~~ | Inimigos no Curso 1? | ✅ **Decidido (14/12):** não. O Módulo 04 vira "Coletáveis e obstáculos" (espinhos, checkpoint, mola, plataforma móvel). Inimigos vão para o Curso 2 |

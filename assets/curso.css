@@ -470,3 +470,10 @@ details.pergunta summary { cursor: pointer; padding: 10px 14px; font-size: 14px;
 details.pergunta[open] summary { border-bottom: 1px solid var(--border); }
 details.pergunta > div { padding: 10px 14px; font-size: 13px; color: var(--text-secondary); }
 details.pergunta > div p:last-child { margin-bottom: 0; }
+
+/* Pré-curso (obrigatório/recomendado) x curso presencial */
+.sidebar-etapa { margin-top: 1.25rem; color: var(--accent); border-left: 4px solid var(--accent); padding-left: calc(1.5rem - 4px); }
+.sidebar-etapa-curso { color: var(--blue); border-left-color: var(--blue); }
+.selo-etapa { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.selo-obrigatorio { background: var(--accent); color: #fff; }
+.selo-recomendado { color: var(--text-secondary); border: 1px dashed var(--text-secondary); }
